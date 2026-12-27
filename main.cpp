@@ -14,7 +14,7 @@ struct Wishlist
     int num;
     vector<string> items;
 };
-//wishlists holder
+// wishlists holder
 vector<Wishlist> wishlists;
 
 // start wishy, collect name, collect age
@@ -30,7 +30,7 @@ int startUp()
     return 0;
 }
 
-//collecting age for reccomendations
+// collecting age for reccomendations
 int collectAge()
 {
     cout << "What is your age?" << endl;
@@ -38,13 +38,15 @@ int collectAge()
     return 0;
 }
 
+int mainChoices();
+
 int createWishlist()
 {
     wishlistNum++;
     cout << "Wishlist " << wishlistNum << endl;
     cout << "What would you like to name it?" << endl;
     string name;
-    getline(cin>>ws, name);
+    getline(cin >> ws, name);
     Wishlist w1;
     w1.name = name;
     int choice = 0;
@@ -53,13 +55,13 @@ int createWishlist()
         cout << "What would you like to do?" << endl;
         cout << "1. Add Item" << endl;
         cout << "2. Edit" << endl;
-        cout << "3. Exit" << endl;
+        cout << "3. Exit To Main Screen" << endl;
         cin >> choice;
         if (choice == 1)
         {
             string item;
             cout << "What would you like to add?";
-            getline(cin>>ws, item);
+            getline(cin >> ws, item);
             w1.items.push_back(item);
         }
         if (choice == 2)
@@ -69,12 +71,12 @@ int createWishlist()
                 cout << i + 1 << ". " << w1.items[i] << endl;
                 cout << "Edit this Item? 1. Yes, 2. No" << endl;
                 int tempChoice;
-                cin>>tempChoice;
+                cin >> tempChoice;
                 if (tempChoice == 1)
                 {
                     cout << "What would you like to change it to?" << endl;
                     string newItem;
-                    getline(cin>>ws, newItem);
+                    getline(cin >> ws, newItem);
                     w1.items[i] = newItem;
                 }
             }
@@ -84,19 +86,58 @@ int createWishlist()
     return 0;
 }
 
-
-int mainChoices()   
+int viewEditWishlist()
 {
-    cout << "What do you want to do?" << endl;
-    cout << "1. Create A Wishlist" << endl;
-    cout << "2. Edit A Wishlist"<<endl;
-    cout << "3. Get Gift Reccomendations" << endl;
-    cout << "4. Exit" << endl;
-    cout << "What would you like to do?" << endl;
-    int choice;
-    cin >> choice;
-    if (choice == 1)
-        createWishlist();
+    if(wishlistNum==0)
+        cout<<"You have no wishlists!"<<endl;
+    for (int i = 0; i < wishlistNum; i++)
+    {
+        cout << wishlists[i].name << endl;
+        cout << "1. Edit, 2. Skip" << endl;
+        int tempChoice;
+        cin >> tempChoice;
+            if (tempChoice == 1)
+            {
+                Wishlist& w1 = wishlists[i];
+                for (size_t i = 0; i < w1.items.size(); i++)
+                {
+                    cout << i + 1 << ". " << w1.items[i] << endl;
+                    cout << "Edit this Item? 1. Yes, 2. No" << endl;
+                    int tempChoice;
+                    cin >> tempChoice;
+                    if (tempChoice == 1)
+                    {
+                        cout << "What would you like to change it to?" << endl;
+                        string newItem;
+                        getline(cin >> ws, newItem);
+                        w1.items[i] = newItem;
+                    }
+                }
+                cout<<"No more items to edit, returning to main screen!";
+                cout<<"***"<<endl<<"******"<<endl<<"************"<<endl;
+            }
+    }
+    return 0;
+}
+
+int mainChoices()
+{
+    int choice = 0;
+    while (choice != 4)
+    {
+        cout<<"***"<<endl<<"******"<<endl<<"************"<<endl;
+        cout << "What do you want to do?" << endl;
+        cout << "1. Create A Wishlist" << endl;
+        cout << "2. View/Edit A Wishlist" << endl;
+        cout << "3. Get Gift Reccomendations" << endl;
+        cout << "4. Exit" << endl;
+        cout << "What would you like to do?" << endl;
+        cin >> choice;
+        if (choice == 1)
+            createWishlist();
+        if (choice == 2)
+            viewEditWishlist();
+    }
     return 0;
 }
 
