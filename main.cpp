@@ -47,7 +47,7 @@ int createWishlist()
     getline(cin>>ws, name);
     Wishlist w1;
     w1.name = name;
-    int choice;
+    int choice = 0;
     while (choice != 3)
     {
         cout << "What would you like to do?" << endl;
@@ -64,11 +64,12 @@ int createWishlist()
         }
         if (choice == 2)
         {
-            for (int i = 0; i < w1.items.size(); i++)
+            for (size_t i = 0; i < w1.items.size(); i++)
             {
                 cout << i + 1 << ". " << w1.items[i] << endl;
                 cout << "Edit this Item? 1. Yes, 2. No" << endl;
                 int tempChoice;
+                cin>>tempChoice;
                 if (tempChoice == 1)
                 {
                     cout << "What would you like to change it to?" << endl;
@@ -79,6 +80,7 @@ int createWishlist()
             }
         }
     }
+    wishlists.push_back(w1);
     return 0;
 }
 
@@ -100,9 +102,13 @@ int mainChoices()
 
 int addItem()
 {
+    return 0;
 }
 
 int main()
 {
     startUp();
+    collectAge();
+    mainChoices();
+    return 0;
 }
