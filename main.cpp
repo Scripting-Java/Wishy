@@ -40,6 +40,12 @@ int collectAge()
 
 int mainChoices();
 
+//delete an item from the wishlist.
+int deleteItem(Wishlist& w1, size_t i){
+    w1.items.erase(w1.items.begin() + i);
+    return 0;
+}
+
 int createWishlist()
 {
     wishlistNum++;
@@ -74,10 +80,20 @@ int createWishlist()
                 cin >> tempChoice;
                 if (tempChoice == 1)
                 {
-                    cout << "What would you like to change it to?" << endl;
-                    string newItem;
-                    getline(cin >> ws, newItem);
-                    w1.items[i] = newItem;
+                    cout << "Would you like to 1. Change It or 2. Delete It?" << endl;
+                    int tempchoice2;
+                    cin >> tempchoice2;
+                    if (tempchoice2 == 1)
+                    {
+                        cout << "What would you like to change it to?" << endl;
+                        string newItem;
+                        getline(cin >> ws, newItem);
+                        w1.items[i] = newItem;
+                    }
+                    if(tempchoice2==2){
+                        deleteItem(w1, i);
+                        break;
+                    }
                 }
             }
         }
@@ -88,34 +104,36 @@ int createWishlist()
 
 int viewEditWishlist()
 {
-    if(wishlistNum==0)
-        cout<<"You have no wishlists!"<<endl;
+    if (wishlistNum == 0)
+        cout << "You have no wishlists!" << endl;
     for (int i = 0; i < wishlistNum; i++)
     {
         cout << wishlists[i].name << endl;
         cout << "1. Edit, 2. Skip" << endl;
         int tempChoice;
         cin >> tempChoice;
-            if (tempChoice == 1)
+        if (tempChoice == 1)
+        {
+            Wishlist &w1 = wishlists[i];
+            for (size_t i = 0; i < w1.items.size(); i++)
             {
-                Wishlist& w1 = wishlists[i];
-                for (size_t i = 0; i < w1.items.size(); i++)
+                cout << i + 1 << ". " << w1.items[i] << endl;
+                cout << "Edit this Item? 1. Yes, 2. No" << endl;
+                int tempChoice;
+                cin >> tempChoice;
+                if (tempChoice == 1)
                 {
-                    cout << i + 1 << ". " << w1.items[i] << endl;
-                    cout << "Edit this Item? 1. Yes, 2. No" << endl;
-                    int tempChoice;
-                    cin >> tempChoice;
-                    if (tempChoice == 1)
-                    {
-                        cout << "What would you like to change it to?" << endl;
-                        string newItem;
-                        getline(cin >> ws, newItem);
-                        w1.items[i] = newItem;
-                    }
+                    cout << "What would you like to change it to?" << endl;
+                    string newItem;
+                    getline(cin >> ws, newItem);
+                    w1.items[i] = newItem;
                 }
-                cout<<"No more items to edit, returning to main screen!";
-                cout<<"***"<<endl<<"******"<<endl<<"************"<<endl;
             }
+            cout << "No more items to edit, returning to main screen!";
+            cout << "***" << endl
+                 << "******" << endl
+                 << "************" << endl;
+        }
     }
     return 0;
 }
@@ -125,7 +143,9 @@ int mainChoices()
     int choice = 0;
     while (choice != 4)
     {
-        cout<<"***"<<endl<<"******"<<endl<<"************"<<endl;
+        cout << "***" << endl
+             << "******" << endl
+             << "************" << endl;
         cout << "What do you want to do?" << endl;
         cout << "1. Create A Wishlist" << endl;
         cout << "2. View/Edit A Wishlist" << endl;
@@ -138,11 +158,6 @@ int mainChoices()
         if (choice == 2)
             viewEditWishlist();
     }
-    return 0;
-}
-
-int addItem()
-{
     return 0;
 }
 
