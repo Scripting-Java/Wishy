@@ -16,19 +16,22 @@ struct Wishlist
 // wishlists holder
 vector<Wishlist> wishlists;
 
-//display title/header text
-int displayTextFunc(string toDisplay){
-    cout<<"=============================================================="<<endl;
-    cout<<"                 "<<toDisplay<<endl;
-    cout<<"=============================================================="<<endl;
+// display title/header text
+int displayTextFunc(string toDisplay)
+{
+    cout << "==============================================================" << endl;
+    cout << "                 " << toDisplay << endl;
+    cout << "==============================================================" << endl;
     return 0;
 }
 
-//display a question
-int displayQ(string q){
-    cout<<"**************************************************************"<<endl;
-    cout<<"                 "<<q<<endl;
-    cout<<"**************************************************************"<<endl;
+// display a question
+int displayQ(string q)
+{
+    cout << "**************************************************************" << endl;
+    cout << "                 " << q << endl;
+    cout << "**************************************************************" << endl;
+    return 0;
 }
 
 // collecting age for reccomendations
@@ -36,6 +39,13 @@ int collectAge()
 {
     displayQ("How Old Are You?");
     cin >> age;
+    if (cin.fail())
+    {
+        cin.clear();
+        // realistically you're not typing in >100 numbers
+        cin.ignore(100, '\n');
+        displayQ("Please Enter A Valid Age");
+    }
     return 0;
 }
 
@@ -50,12 +60,13 @@ int startUp()
     return 0;
 }
 
-//declaration of main loop, but defined later
+// declaration of main loop, but defined later
 int mainChoices();
 
-//delete an item from the wishlist.
-// pointer to the wishlist, item index
-int deleteItem(Wishlist& w1, size_t i){
+// delete an item from the wishlist.
+//  pointer to the wishlist, item index
+int deleteItem(Wishlist &w1, size_t i)
+{
     w1.items.erase(w1.items.begin() + i);
     return 0;
 }
@@ -77,6 +88,13 @@ int createWishlist()
         cout << "2. Edit" << endl;
         cout << "3. Exit To Main Screen" << endl;
         cin >> choice;
+        if (cin.fail())
+        {
+            cin.clear();
+            // realistically you're not typing in >100 numbers
+            cin.ignore(100, '\n');
+            displayQ("Please Enter 1, 2, or 3");
+        }
         if (choice == 1)
         {
             string item;
@@ -92,11 +110,25 @@ int createWishlist()
                 cout << "Edit this Item? 1. Yes, 2. No" << endl;
                 int tempChoice;
                 cin >> tempChoice;
+                if (cin.fail())
+                {
+                    cin.clear();
+                    // realistically you're not typing in >100 numbers
+                    cin.ignore(100, '\n');
+                    displayQ("Please Enter 1 or 2");
+                }
                 if (tempChoice == 1)
                 {
                     cout << "Would you like to 1. Change It or 2. Delete It?" << endl;
                     int tempchoice2;
                     cin >> tempchoice2;
+                    if (cin.fail())
+                    {
+                        cin.clear();
+                        // realistically you're not typing in >100 numbers
+                        cin.ignore(100, '\n');
+                        displayQ("Please Enter 1 or 2");
+                    }
                     if (tempchoice2 == 1)
                     {
                         cout << "What would you like to change it to?" << endl;
@@ -104,7 +136,8 @@ int createWishlist()
                         getline(cin >> ws, newItem);
                         w1.items[i] = newItem;
                     }
-                    if(tempchoice2==2){
+                    if (tempchoice2 == 2)
+                    {
                         deleteItem(w1, i);
                         break;
                     }
@@ -119,13 +152,20 @@ int createWishlist()
 int viewEditWishlist()
 {
     if (wishlistNum == 0)
-        cout << "You have no wishlists!" << endl;
+        displayTextFunc("You Have No Wishlists!");
     for (int i = 0; i < wishlistNum; i++)
     {
         cout << wishlists[i].name << endl;
         cout << "1. Edit, 2. Delete, 3. Skip" << endl;
         int tempChoice;
         cin >> tempChoice;
+        if (cin.fail())
+        {
+            cin.clear();
+            // realistically you're not typing in >100 numbers
+            cin.ignore(100, '\n');
+            displayQ("Please Enter 1, 2, or 3");
+        }
         Wishlist &w1 = wishlists[i];
         if (tempChoice == 1)
         {
@@ -135,6 +175,13 @@ int viewEditWishlist()
                 cout << "1. Edit, 2. Delete, 3. Skip" << endl;
                 int tempChoice2;
                 cin >> tempChoice2;
+                if (cin.fail())
+                {
+                    cin.clear();
+                    // realistically you're not typing in >100 numbers
+                    cin.ignore(100, '\n');
+                    displayQ("Please Enter 1, 2, or 3");
+                }
                 if (tempChoice2 == 1)
                 {
                     cout << "What would you like to change it to?" << endl;
@@ -142,15 +189,17 @@ int viewEditWishlist()
                     getline(cin >> ws, newItem);
                     w1.items[i] = newItem;
                 }
-                if(tempChoice2==2){
-                    deleteItem(w1,i);
+                if (tempChoice2 == 2)
+                {
+                    deleteItem(w1, i);
                     break;
                 }
             }
             displayTextFunc("No more items to edit, returning to main screen!");
         }
-        if(tempChoice==2){
-            wishlists.erase(wishlists.begin()+i);
+        if (tempChoice == 2)
+        {
+            wishlists.erase(wishlists.begin() + i);
             break;
         }
     }
@@ -162,15 +211,22 @@ int mainChoices()
     int choice = 0;
     while (choice != 4)
     {
-        cout<<"#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#"<<endl;
+        cout << "#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#" << endl;
         cout << "What do you want to do?" << endl;
         cout << "1. Create A Wishlist" << endl;
         cout << "2. View/Edit A Wishlist" << endl;
         cout << "3. Get Gift Reccomendations" << endl;
         cout << "4. Exit" << endl;
         cout << "What would you like to do?" << endl;
-        cout<<"#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#"<<endl;
+        cout << "#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#" << endl;
         cin >> choice;
+        if (cin.fail())
+        {
+            cin.clear();
+            // realistically you're not typing in >100 numbers
+            cin.ignore(100, '\n');
+            displayQ("Please Enter 1, 2, 3, or 4");
+        }
         if (choice == 1)
             createWishlist();
         if (choice == 2)
