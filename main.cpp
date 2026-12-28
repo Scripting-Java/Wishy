@@ -11,7 +11,6 @@ int wishlistNum = 0;
 struct Wishlist
 {
     string name;
-    int num;
     vector<string> items;
 };
 // wishlists holder
@@ -41,6 +40,7 @@ int collectAge()
 int mainChoices();
 
 //delete an item from the wishlist.
+// pointer to the wishlist, item index
 int deleteItem(Wishlist& w1, size_t i){
     w1.items.erase(w1.items.begin() + i);
     return 0;
@@ -109,30 +109,38 @@ int viewEditWishlist()
     for (int i = 0; i < wishlistNum; i++)
     {
         cout << wishlists[i].name << endl;
-        cout << "1. Edit, 2. Skip" << endl;
+        cout << "1. Edit, 2. Delete, 3. Skip" << endl;
         int tempChoice;
         cin >> tempChoice;
+        Wishlist &w1 = wishlists[i];
         if (tempChoice == 1)
         {
-            Wishlist &w1 = wishlists[i];
             for (size_t i = 0; i < w1.items.size(); i++)
             {
                 cout << i + 1 << ". " << w1.items[i] << endl;
-                cout << "Edit this Item? 1. Yes, 2. No" << endl;
-                int tempChoice;
-                cin >> tempChoice;
-                if (tempChoice == 1)
+                cout << "1. Edit, 2. Delete, 3. Skip" << endl;
+                int tempChoice2;
+                cin >> tempChoice2;
+                if (tempChoice2 == 1)
                 {
                     cout << "What would you like to change it to?" << endl;
                     string newItem;
                     getline(cin >> ws, newItem);
                     w1.items[i] = newItem;
                 }
+                if(tempChoice2==2){
+                    deleteItem(w1,i);
+                    break;
+                }
             }
             cout << "No more items to edit, returning to main screen!";
             cout << "***" << endl
                  << "******" << endl
                  << "************" << endl;
+        }
+        if(tempChoice==2){
+            wishlists.erase(wishlists.begin()+i);
+            break;
         }
     }
     return 0;
