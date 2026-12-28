@@ -3,6 +3,7 @@
 #include <vector>
 #include <cstdlib>
 #include <ctime>
+#include <fstream>
 using namespace std;
 
 string name;
@@ -17,6 +18,56 @@ struct Wishlist
 };
 // wishlists holder
 vector<Wishlist> wishlists;
+
+// save a wishlist
+int saveWishlist()
+{
+    ofstream fileWriter("wishlists.txt");
+    for (Wishlist w : wishlists)
+    {
+        fileWriter << w.name << endl;
+        for (string item : w.items)
+        {
+            fileWriter << item << endl;
+        }
+        // this a predictable line break
+        fileWriter << "---------" << endl;
+    }
+    fileWriter.close();
+    return 0;
+}
+
+int loadWishlist()
+{
+    wishlists.clear();
+    wishlistNum=0;
+    // this must be the unloaded file that was saved from wishy, cuz there's some special formatting
+    ifstream fileReader("wishlists.txt");
+    string line;
+    // temp wishlist to hold stuff in
+    Wishlist w1;
+
+    while (getline(fileReader, line))
+    {
+        if (line == "---------")
+        {
+            wishlists.push_back(w1);
+            w1.items.clear();
+            w1.name = "";
+        }
+        else if (w1.name == "")
+        {
+            w1.name = line;
+        }
+        else
+        {
+            w1.items.push_back(line);
+        }
+    }
+    wishlistNum = wishlists.size();
+    fileReader.close();
+    return 0;
+}
 
 // display title/header text
 int displayTextFunc(string toDisplay)
@@ -35,9 +86,6 @@ int displayQ(string q)
     cout << "**************************************************************" << endl;
     return 0;
 }
-
-
-
 
 // collecting age for reccomendations
 int collectAge()
@@ -299,14 +347,15 @@ int viewEditWishlist()
 int mainChoices()
 {
     int choice = 0;
-    while (choice != 4)
+    while (choice != 5)
     {
         cout << "#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#" << endl;
         cout << "What do you want to do?" << endl;
         cout << "1. Create A Wishlist" << endl;
         cout << "2. View/Edit A Wishlist" << endl;
         cout << "3. Get Gift Reccomendations" << endl;
-        cout << "4. Exit" << endl;
+        cout << "4. Save/Load Wishlist" << endl;
+        cout << "5. Exit" << endl;
         cout << "What would you like to do?" << endl;
         cout << "#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#" << endl;
         cin >> choice;
@@ -322,8 +371,26 @@ int mainChoices()
             createWishlist();
         if (choice == 2)
             viewEditWishlist();
-        if(choice==3)
+        if (choice == 3)
             giftRecommendation(age);
+        if (choice == 4)
+        {
+            displayQ("Would you like to 1. Load Wishlist 2. Save Wishlist");
+            int saveLoadchoice;
+            cin >> saveLoadchoice;
+            while (cin.fail())
+            {
+                cin.clear();
+                // realistically you're not typing in >100 numbers
+                cin.ignore(100, '\n');
+                displayQ("Please Enter 1 or 2");
+                cin >> saveLoadchoice;
+            }
+            if (saveLoadchoice == 1)
+                loadWishlist();
+            if (saveLoadchoice == 2)
+                saveWishlist();
+        }
     }
     return 0;
 }
