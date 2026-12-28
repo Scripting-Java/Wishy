@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 string name;
@@ -34,6 +36,9 @@ int displayQ(string q)
     return 0;
 }
 
+
+
+
 // collecting age for reccomendations
 int collectAge()
 {
@@ -45,7 +50,7 @@ int collectAge()
         // realistically you're not typing in >100 numbers
         cin.ignore(100, '\n');
         displayQ("Please Enter A Valid Age");
-        cin>>age;
+        cin >> age;
     }
     return 0;
 }
@@ -72,6 +77,84 @@ int deleteItem(Wishlist &w1, size_t i)
     return 0;
 }
 
+// get giftReccomendations
+void giftRecommendation(int age)
+{
+    struct Recommendation
+    {
+        string name;
+        string reason;
+        string price;
+    };
+
+    vector<Recommendation> options;
+
+    if (age < 10)
+    {
+        options = {{"Building Set", "Encourages creativity and hands-on play", "$20-$40"},
+                   {"Board Game", "Fun for family or group play", "$15-$30"},
+                   {"Art Kit", "Supports imagination and creative skills", "$15-$25"}};
+    }
+    else if (age < 18)
+    {
+        options = {{"LEGO Set", "A rewarding hobby with room to customize", "$30-$150"},
+                   {"Gaming Gift Card", "Lets them choose their own games or content", "$25-$50"},
+                   {"Headphones", "Useful for gaming, music, and school", "$40-$80"}};
+    }
+    else if (age < 25)
+    {
+        options = {{"Collectible Figure", "Fits a popular collection or fandom", "$20-$60"},
+                   {"Concert Ticket", "Creates a memorable shared experience", "$50-$150"},
+                   {"Portable Speaker", "Great for studying, travel, and hanging out", "$30-$70"}};
+    }
+    else if (age < 30)
+    {
+        options = {{"Weekend Trip", "Creates lasting memories and offers a break", "$150-$400"},
+                   {"Experience Voucher", "A flexible gift they can tailor to their interests", "$50-$150"},
+                   {"Smart Watch", "Useful for fitness, alerts, and daily routines", "$100-$250"}};
+    }
+    else if (age < 45)
+    {
+        options = {{"Gift Card", "Gives them freedom to choose what they need", "$25-$100"},
+                   {"Cooking Class", "A fun activity they can enjoy solo or together", "$40-$100"},
+                   {"Quality Coffee Set", "Adds an easy upgrade to a daily routine", "$30-$80"}};
+    }
+    else if (age < 60)
+    {
+        options = {{"Sweater", "A practical comfort they can use throughout the season", "$40-$100"},
+                   {"Spa Experience", "Offers relaxation and time to unwind", "$60-$150"},
+                   {"Personalized Photo Book", "Highlights meaningful memories", "$30-$80"}};
+    }
+    else if (age < 80)
+    {
+        options = {{"Comfort Gift Basket", "Combines useful snacks and relaxing items", "$40-$100"},
+                   {"Family Photo Frame", "Keeps loved ones close and visible", "$25-$60"},
+                   {"Garden Kit", "Encourages a calm, rewarding hobby", "$30-$90"}};
+    }
+    else
+    {
+        options = {{"Family Time", "The experience emphasizes connection and time together", "$0-$50"},
+                   {"Custom Memory Album", "Celebrates a lifetime of shared moments", "$30-$80"},
+                   {"Comfort Blanket", "Provides warmth and everyday comfort", "$40-$100"}};
+    }
+
+    for (size_t i = options.size(); i > 1; i--)
+    {
+        size_t j = rand() % i;
+        Recommendation temp = options[i - 1];
+        options[i - 1] = options[j];
+        options[j] = temp;
+    }
+
+    cout << "Gift recommendations:" << endl;
+    for (size_t i = 0; i < 3; i++)
+    {
+        cout << i + 1 << ". " << options[i].name << endl;
+        cout << "   Reason: " << options[i].reason << endl;
+        cout << "   Example price: " << options[i].price << endl;
+    }
+}
+
 int createWishlist()
 {
     wishlistNum++;
@@ -95,7 +178,7 @@ int createWishlist()
             // realistically you're not typing in >100 numbers
             cin.ignore(100, '\n');
             displayQ("Please Enter 1, 2, or 3");
-            cin>>choice;
+            cin >> choice;
         }
         if (choice == 1)
         {
@@ -118,7 +201,7 @@ int createWishlist()
                     // realistically you're not typing in >100 numbers
                     cin.ignore(100, '\n');
                     displayQ("Please Enter 1 or 2");
-                    cin>>tempChoice;
+                    cin >> tempChoice;
                 }
                 if (tempChoice == 1)
                 {
@@ -131,7 +214,7 @@ int createWishlist()
                         // realistically you're not typing in >100 numbers
                         cin.ignore(100, '\n');
                         displayQ("Please Enter 1 or 2");
-                        cin>>tempchoice2;
+                        cin >> tempchoice2;
                     }
                     if (tempchoice2 == 1)
                     {
@@ -169,7 +252,7 @@ int viewEditWishlist()
             // realistically you're not typing in >100 numbers
             cin.ignore(100, '\n');
             displayQ("Please Enter 1, 2, or 3");
-            cin>>tempChoice;
+            cin >> tempChoice;
         }
         Wishlist &w1 = wishlists[i];
         if (tempChoice == 1)
@@ -186,7 +269,7 @@ int viewEditWishlist()
                     // realistically you're not typing in >100 numbers
                     cin.ignore(100, '\n');
                     displayQ("Please Enter 1, 2, or 3");
-                    cin>>tempChoice2;
+                    cin >> tempChoice2;
                 }
                 if (tempChoice2 == 1)
                 {
@@ -233,18 +316,21 @@ int mainChoices()
             // realistically you're not typing in >100 numbers
             cin.ignore(100, '\n');
             displayQ("Please Enter 1, 2, 3, or 4");
-            cin>>choice;
+            cin >> choice;
         }
         if (choice == 1)
             createWishlist();
         if (choice == 2)
             viewEditWishlist();
+        if(choice==3)
+            giftRecommendation(age);
     }
     return 0;
 }
 
 int main()
 {
+    srand(static_cast<unsigned int>(time(nullptr)));
     startUp();
     mainChoices();
     return 0;
