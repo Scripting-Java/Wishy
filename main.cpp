@@ -16,27 +16,41 @@ struct Wishlist
 // wishlists holder
 vector<Wishlist> wishlists;
 
-// start wishy, collect name, collect age
-int startUp()
-{
-    cout << "*********" << endl;
-    cout << "Welcome to Wishy" << endl;
-    cout << "*********" << endl;
-    cout << "What is your name?" << endl;
-    cin >> name;
-    cout << "Welcome " << name << endl;
-    cout << "*********" << endl;
+//display title/header text
+int displayTextFunc(string toDisplay){
+    cout<<"=============================================================="<<endl;
+    cout<<"                 "<<toDisplay<<endl;
+    cout<<"=============================================================="<<endl;
     return 0;
+}
+
+//display a question
+int displayQ(string q){
+    cout<<"**************************************************************"<<endl;
+    cout<<"                 "<<q<<endl;
+    cout<<"**************************************************************"<<endl;
 }
 
 // collecting age for reccomendations
 int collectAge()
 {
-    cout << "What is your age?" << endl;
+    displayQ("How Old Are You?");
     cin >> age;
     return 0;
 }
 
+// start wishy, collect name, collect age
+int startUp()
+{
+    displayTextFunc("Wishy");
+    displayQ("What Is Your Name?");
+    cin >> name;
+    collectAge();
+    displayTextFunc("Welcome " + name);
+    return 0;
+}
+
+//declaration of main loop, but defined later
 int mainChoices();
 
 //delete an item from the wishlist.
@@ -49,8 +63,8 @@ int deleteItem(Wishlist& w1, size_t i){
 int createWishlist()
 {
     wishlistNum++;
-    cout << "Wishlist " << wishlistNum << endl;
-    cout << "What would you like to name it?" << endl;
+    displayTextFunc("Wishlist #" + to_string(wishlistNum));
+    displayQ("What Would You Like To Name It?");
     string name;
     getline(cin >> ws, name);
     Wishlist w1;
@@ -133,10 +147,7 @@ int viewEditWishlist()
                     break;
                 }
             }
-            cout << "No more items to edit, returning to main screen!";
-            cout << "***" << endl
-                 << "******" << endl
-                 << "************" << endl;
+            displayTextFunc("No more items to edit, returning to main screen!");
         }
         if(tempChoice==2){
             wishlists.erase(wishlists.begin()+i);
@@ -151,15 +162,14 @@ int mainChoices()
     int choice = 0;
     while (choice != 4)
     {
-        cout << "***" << endl
-             << "******" << endl
-             << "************" << endl;
+        cout<<"#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#"<<endl;
         cout << "What do you want to do?" << endl;
         cout << "1. Create A Wishlist" << endl;
         cout << "2. View/Edit A Wishlist" << endl;
         cout << "3. Get Gift Reccomendations" << endl;
         cout << "4. Exit" << endl;
         cout << "What would you like to do?" << endl;
+        cout<<"#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@##@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#@#"<<endl;
         cin >> choice;
         if (choice == 1)
             createWishlist();
@@ -172,7 +182,6 @@ int mainChoices()
 int main()
 {
     startUp();
-    collectAge();
     mainChoices();
     return 0;
 }
